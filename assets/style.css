@@ -3,11 +3,13 @@
  * 所有颜色均为中性灰阶，不使用彩色强调。
  */
 :root {
+  color-scheme: light;
   --ink: #111111;
   --ink-soft: #2a2a2a;
   --muted: #696969;
   --muted-light: #8a8a8a;
   --line: #d7d7d7;
+  --line-strong: #d4d4d4;
   --line-soft: #e6e6e6;
   --canvas: #f3f3f3;
   --surface: #ffffff;
@@ -243,6 +245,73 @@ a {
 
 .nav-link:hover svg {
   transform: translate(2px, -2px);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  outline: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    border-color 0.2s var(--ease),
+    background-color 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+
+.theme-toggle:hover {
+  border-color: var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.theme-toggle__icon {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+}
+
+.theme-icon {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  opacity: 0;
+  transform: scale(0.65) rotate(-18deg);
+  transition:
+    opacity 0.2s var(--ease),
+    transform 0.24s var(--ease);
+}
+
+html[data-theme-mode="system"] .theme-icon--system,
+html[data-theme-mode="light"] .theme-icon--light,
+html[data-theme-mode="dark"] .theme-icon--dark {
+  opacity: 1;
+  transform: none;
+}
+
+.theme-toggle__label {
+  display: inline-block;
+  line-height: 1;
 }
 
 /* ------------------------------------------------------------------ *
@@ -1433,6 +1502,270 @@ a {
 
 
 /* ------------------------------------------------------------------ *
+ * Dark theme — follows the system by default, can be overridden manually.
+ * The preview stage stays deliberately dark in both themes so the white
+ * generated cover remains the focal point.
+ * ------------------------------------------------------------------ */
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #f2f2f2;
+  --ink-soft: #d4d4d4;
+  --muted: #a0a0a0;
+  --muted-light: #8a8a8a;
+  --line: #2e2e2e;
+  --line-strong: #3a3a3a;
+  --line-soft: #272727;
+  --canvas: #0b0b0b;
+  --surface: #141414;
+  --surface-muted: #191919;
+  --stage: #070707;
+}
+
+html[data-theme="dark"] ::selection {
+  background: #f2f2f2;
+  color: #111111;
+}
+
+html[data-theme="dark"] .skip-link,
+html[data-theme="dark"] .noscript {
+  background: #f2f2f2;
+  color: #111111;
+}
+
+html[data-theme="dark"] .site-header {
+  background: rgba(11, 11, 11, 0.92);
+}
+
+html[data-theme="dark"] .brand__mark {
+  background: #f2f2f2;
+  color: #111111;
+}
+
+html[data-theme="dark"] .theme-toggle:hover {
+  background: #191919;
+}
+
+html[data-theme="dark"] .eyebrow {
+  color: #ababab;
+}
+
+html[data-theme="dark"] .hero h1 {
+  color: #f7f7f7;
+}
+
+html[data-theme="dark"] .hero__desc {
+  color: #b3b3b3;
+}
+
+html[data-theme="dark"] .studio {
+  border-color: #303030;
+  box-shadow:
+    0 34px 64px -40px rgba(0, 0, 0, 0.92),
+    0 8px 24px -18px rgba(0, 0, 0, 0.6);
+}
+
+html[data-theme="dark"] .step-no {
+  color: #9c9c9c;
+}
+
+html[data-theme="dark"] .dropzone {
+  border-color: #4b4b4b;
+  background: #191919;
+}
+
+html[data-theme="dark"] .dropzone:hover,
+html[data-theme="dark"] .dropzone:focus-within {
+  border-color: var(--ink);
+  background: #1d1d1d;
+}
+
+html[data-theme="dark"] .dropzone.has-file .dropzone__icon {
+  color: #111111;
+}
+
+html[data-theme="dark"] .dropzone__hint {
+  color: #9d9d9d;
+}
+
+html[data-theme="dark"] .dropzone.is-dragging {
+  border-color: #f2f2f2;
+  background: #f2f2f2;
+}
+
+html[data-theme="dark"] .dropzone.is-dragging .dropzone__title {
+  color: #111111;
+}
+
+html[data-theme="dark"] .dropzone.is-dragging .dropzone__hint {
+  color: rgba(17, 17, 17, 0.66);
+}
+
+html[data-theme="dark"] .dropzone.is-dragging .dropzone__icon {
+  border-color: #111111;
+  background: #111111;
+  color: #f2f2f2;
+}
+
+html[data-theme="dark"] .text-stats {
+  background: #181818;
+}
+
+html[data-theme="dark"] .text-stat + .text-stat::before {
+  background: #2d2d2d;
+}
+
+html[data-theme="dark"] .text-stat__label {
+  color: #a3a3a3;
+}
+
+html[data-theme="dark"] .select-shell select:disabled {
+  color: #8d8d8d;
+}
+
+html[data-theme="dark"] .parse-note {
+  color: #a3a3a3;
+}
+
+html[data-theme="dark"] .parse-note::before {
+  background: #7b7b7b;
+}
+
+html[data-theme="dark"] .field label {
+  color: #e3e3e3;
+}
+
+html[data-theme="dark"] .field__optional {
+  color: #9b9b9b;
+}
+
+html[data-theme="dark"] .field input {
+  border-color: #383838;
+  background: #181818;
+}
+
+html[data-theme="dark"] .field input::placeholder {
+  color: #8d8d8d;
+}
+
+html[data-theme="dark"] .field input:hover:not(:disabled) {
+  border-color: #6d6d6d;
+}
+
+html[data-theme="dark"] .field input:focus {
+  border-color: var(--ink);
+  background: #1b1b1b;
+  box-shadow: 0 0 0 1px var(--ink);
+}
+
+html[data-theme="dark"] .field input:disabled {
+  border-color: #2b2b2b;
+  background: #1a1a1a;
+  color: #8f8f8f;
+  -webkit-text-fill-color: #8f8f8f;
+}
+
+html[data-theme="dark"] .field input:disabled::placeholder {
+  color: #7f7f7f;
+  -webkit-text-fill-color: #7f7f7f;
+}
+
+html[data-theme="dark"] .primary-btn {
+  border-color: #f2f2f2;
+  background: #f2f2f2;
+  color: #111111;
+}
+
+html[data-theme="dark"] .primary-btn:hover:not(:disabled) {
+  background: #ffffff;
+  box-shadow: 0 16px 30px -18px rgba(0, 0, 0, 0.9);
+}
+
+html[data-theme="dark"] .primary-btn:disabled {
+  border-color: #2a2a2a;
+  background: #1c1c1c;
+  color: #707070;
+}
+
+html[data-theme="dark"] .primary-btn.is-loading:disabled {
+  border-color: #f2f2f2;
+  background: #f2f2f2;
+  color: #111111;
+}
+
+html[data-theme="dark"] .spinner {
+  border-color: rgba(17, 17, 17, 0.24);
+  border-top-color: #111111;
+}
+
+html[data-theme="dark"] .primary-btn__track {
+  background: rgba(17, 17, 17, 0.15);
+}
+
+html[data-theme="dark"] .primary-btn__bar {
+  background: #111111;
+}
+
+html[data-theme="dark"] .notice--error {
+  border-color: #f2f2f2;
+  background: #f2f2f2;
+  color: #111111;
+}
+
+html[data-theme="dark"] .result {
+  background: #191919;
+}
+
+html[data-theme="dark"] .result__check {
+  color: #111111;
+}
+
+html[data-theme="dark"] .result__text span {
+  color: #a3a3a3;
+}
+
+html[data-theme="dark"] .result__divider {
+  background: #3a3a3a;
+}
+
+html[data-theme="dark"] .text-btn {
+  color: #b0b0b0;
+}
+
+html[data-theme="dark"] .text-btn--strong {
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .text-btn:disabled {
+  color: #666666;
+}
+
+html[data-theme="dark"] .features {
+  border-top-color: #2e2e2e;
+}
+
+html[data-theme="dark"] .feature__no {
+  color: #9c9c9c;
+}
+
+html[data-theme="dark"] .feature p {
+  color: #adadad;
+}
+
+html[data-theme="dark"] .site-footer__inner {
+  color: #a0a0a0;
+}
+
+html[data-theme="dark"] .site-footer a {
+  color: #c9c9c9;
+}
+
+html[data-theme="dark"] .site-footer a:hover,
+html[data-theme="dark"] .site-footer a:focus-visible {
+  color: var(--ink);
+}
+
+/* ------------------------------------------------------------------ *
  * Motion
  * ------------------------------------------------------------------ */
 
@@ -1568,6 +1901,24 @@ a {
     height: 30px;
     padding: 0 10px;
     font-size: 11px;
+  }
+
+  .theme-toggle {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    gap: 0;
+  }
+
+  .theme-toggle__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
   }
 
   .nav-link {
