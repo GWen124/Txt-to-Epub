@@ -1399,16 +1399,36 @@ a {
 }
 
 .site-footer a {
+  position: relative;
+  display: inline-block;
   color: #383838;
   font-weight: 500;
   text-decoration: none;
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.18s var(--ease), color 0.18s var(--ease);
+  transition: color 0.18s var(--ease);
 }
 
-.site-footer a:hover {
+/* 下划线从文字中线向左右两端对称展开。 */
+.site-footer a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -1px;
+  width: 0;
+  height: 1px;
+  background: currentColor;
+  transform: translateX(-50%);
+  transition: width 0.28s var(--ease);
+  pointer-events: none;
+}
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
   color: var(--ink);
-  border-bottom-color: var(--ink);
+}
+
+.site-footer a:hover::after,
+.site-footer a:focus-visible::after {
+  width: 100%;
 }
 
 
