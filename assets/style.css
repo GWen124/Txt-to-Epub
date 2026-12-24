@@ -1380,9 +1380,6 @@ a {
   max-width: 1320px;
   margin: 0 auto;
   padding: 23px 40px 28px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   color: #6a6a6a;
   font-size: 11.5px;
   line-height: 1.7;
@@ -1395,6 +1392,9 @@ a {
 }
 
 .site-footer__copy {
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
   text-wrap: balance;
 }
 
